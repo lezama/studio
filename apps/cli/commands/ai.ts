@@ -13,11 +13,13 @@ import { AI_PROVIDERS, type AiProviderId } from 'cli/ai/providers';
 import {
 	AI_CHAT_API_KEY_COMMAND,
 	AI_CHAT_BROWSER_COMMAND,
+	AI_CHAT_CLASSIC_TO_BLOCKS_COMMAND,
 	AI_CHAT_EXIT_COMMAND,
 	AI_CHAT_LOGIN_COMMAND,
 	AI_CHAT_LOGOUT_COMMAND,
 	AI_CHAT_MODEL_COMMAND,
 	AI_CHAT_PROVIDER_COMMAND,
+	CLASSIC_TO_BLOCKS_PROMPT,
 } from 'cli/ai/slash-commands';
 import { AiChatUI } from 'cli/ai/ui';
 import { runCommand as runLoginCommand } from 'cli/commands/auth/login';
@@ -208,6 +210,16 @@ export async function runCommand(): Promise< void > {
 					}
 					throw error;
 				}
+				continue;
+			}
+
+			if ( trimmedPrompt === AI_CHAT_CLASSIC_TO_BLOCKS_COMMAND ) {
+				if ( ! ui.activeSite ) {
+					ui.showInfo( 'No site selected. Use ↓ to select a site with a classic theme first.' );
+					continue;
+				}
+				ui.addUserMessage( '/classic-to-blocks' );
+				await runAgentTurn( CLASSIC_TO_BLOCKS_PROMPT );
 				continue;
 			}
 
